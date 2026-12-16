@@ -23,13 +23,13 @@ jobs:
           fetch-depth: 0
 
       - name: Generate Snake
-        uses: Platane/snk@v3
+        # JS variant (no Docker): the Docker image used by Platane/snk@v3 can no longer be pulled
+        uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg
-            dist/ocean.gif?palette=github-dark
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
